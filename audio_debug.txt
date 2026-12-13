@@ -1,0 +1,53 @@
+BASE_DIR=F:\game\bbq_game\guaguashaokaodian
+audio_ok=True
+mixer_init=(44100, -16, 2)
+game_sound=True
+BGM数量=6
+原因=启动
+
+BGM文件:
+F:\game\bbq_game\guaguashaokaodian\音乐\happy-piano-rhythm.mp3
+F:\game\bbq_game\guaguashaokaodian\音乐\happy-piano-rhythm.wav
+F:\game\bbq_game\guaguashaokaodian\音乐\pop--upbeat-beat-96265.mp3
+F:\game\bbq_game\guaguashaokaodian\音乐\pop--upbeat-beat-96265.wav
+F:\game\bbq_game\guaguashaokaodian\音乐\summer-morning-a-cheerful-bird-is-called.mp3
+F:\game\bbq_game\guaguashaokaodian\音乐\summer-morning-a-cheerful-bird-is-called.wav
+
+音效搜索目录:
+F:\game\bbq_game\guaguashaokaodian\音效
+
+音效文件:
+angry: 未找到
+cash: 未找到
+click: 未找到
+fail: 未找到
+flip: 未找到
+fry: 未找到
+grill: 未找到
+pickup: 未找到
+place: 未找到
+purchase: 未找到
+ready: 未找到
+sizzle: 未找到
+trash: 未找到
+win: 未找到
+
+目录下识别到的音频:
+F:\game\bbq_game\guaguashaokaodian\音乐\happy-piano-rhythm.mp3
+F:\game\bbq_game\guaguashaokaodian\音乐\happy-piano-rhythm.wav
+F:\game\bbq_game\guaguashaokaodian\音乐\opening-rhythm-cheerful-movie-head-dynamic-short-melodic-background-sound.mp3
+F:\game\bbq_game\guaguashaokaodian\音乐\opening-rhythm-cheerful-movie-head-dynamic-short-melodic-background-sound.wav
+F:\game\bbq_game\guaguashaokaodian\音乐\pop--upbeat-beat-96265.mp3
+F:\game\bbq_game\guaguashaokaodian\音乐\pop--upbeat-beat-96265.wav
+F:\game\bbq_game\guaguashaokaodian\音乐\summer-morning-a-cheerful-bird-is-called.mp3
+F:\game\bbq_game\guaguashaokaodian\音乐\summer-morning-a-cheerful-bird-is-called.wav
+F:\game\bbq_game\guaguashaokaodian\音效\angry.mp3.mp3
+F:\game\bbq_game\guaguashaokaodian\音效\angry.wav.wav
+F:\game\bbq_game\guaguashaokaodian\音效\cash.mp3.mp3
+F:\game\bbq_game\guaguashaokaodian\音效\cash.wav.wav
+F:\game\bbq_game\guaguashaokaodian\音效\click.mp3.mp3
+F:\game\bbq_game\guaguashaokaodian\音效\click.wav.wav
+F:\game\bbq_game\guaguashaokaodian\音效\place.mp3.mp3
+F:\game\bbq_game\guaguashaokaodian\音效\place.wav.wav
+F:\game\bbq_game\guaguashaokaodian\音效\trash.mp3.mp3
+F:\game\bbq_game\guaguashaokaodian\音效\trash.wav.wav
