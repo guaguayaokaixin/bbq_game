@@ -2,6 +2,7 @@ name: Build APK
 on:
   push:
     branches: [ main ]
+  workflow_dispatch:
 
 jobs:
   build:
@@ -29,12 +30,12 @@ jobs:
       - name: Install buildozer
         run: pip install buildozer
 
-      - name: Generate & fix buildozer.spec
+      - name: Generate or patch buildozer.spec
         run: |
+          rm -f buildozer.spec
           buildozer init
           sed -i 's/^android.api =.*/android.api = 34/' buildozer.spec
           sed -i 's/^android.build_tools =.*/android.build_tools = 34.0.0/' buildozer.spec
-          cat buildozer.spec
 
       - name: Build APK
         run: |
