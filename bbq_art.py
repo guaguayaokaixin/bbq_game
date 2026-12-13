@@ -149,9 +149,6 @@ def write_audio_debug(reason=""):
         ]
         lines.extend(bgm_playlist or ["（无）"])
         lines.append("")
-        lines.append("音效搜索目录:")
-        lines.extend(candidate_sound_dirs() or ["（未找到音效文件夹）"])
-        lines.append("")
         lines.append("音效文件:")
         for event in sorted(SOUND_EVENTS):
             lines.append(f"{event}: {find_sound_path(event) or '未找到'}")
@@ -168,42 +165,27 @@ def write_audio_debug(reason=""):
     except Exception:
         pass
 
-def candidate_sound_dirs():
-    roots = [BASE_DIR, os.path.dirname(BASE_DIR)]
-    dirs = []
-    seen = set()
-    for root in roots:
-        if not root or not os.path.isdir(root):
-            continue
-        direct = os.path.join(root, "音效")
-        if os.path.isdir(direct) and direct not in seen:
-            seen.add(direct)
-            dirs.append(direct)
-        for dirpath, _, _ in os.walk(root):
-            if os.path.basename(dirpath) == "音效" and dirpath not in seen:
-                seen.add(dirpath)
-                dirs.append(dirpath)
-    return dirs
-
 def find_sound_paths(name):
+    root = os.path.join(BASE_DIR, "音效")
+    if not os.path.isdir(root):
+        return []
     ext_priority = {".wav": 0, ".ogg": 1, ".mp3": 2}
     exact_matches = []
     folder_matches = []
-    for root in candidate_sound_dirs():
-        for dirpath, _, files in os.walk(root):
-            folder_stem = os.path.splitext(os.path.basename(dirpath))[0].lower()
-            matched = []
-            for fn in files:
-                stem, ext = os.path.splitext(fn)
-                if ext.lower() not in AUDIO_EXTS:
-                    continue
-                full = os.path.join(dirpath, fn)
-                item = (ext_priority.get(ext.lower(), 9), full)
-                if stem.lower() == name.lower():
-                    exact_matches.append(item)
-                matched.append(item)
-            if folder_stem == name.lower():
-                folder_matches.extend(matched)
+    for dirpath, _, files in os.walk(root):
+        folder_stem = os.path.splitext(os.path.basename(dirpath))[0].lower()
+        matched = []
+        for fn in files:
+            stem, ext = os.path.splitext(fn)
+            if ext.lower() not in AUDIO_EXTS:
+                continue
+            full = os.path.join(dirpath, fn)
+            item = (ext_priority.get(ext.lower(), 9), full)
+            if stem.lower() == name.lower():
+                exact_matches.append(item)
+            matched.append(item)
+        if folder_stem == name.lower():
+            folder_matches.extend(matched)
     exact_matches.sort()
     folder_matches.sort()
     paths = [full for _, full in exact_matches]
